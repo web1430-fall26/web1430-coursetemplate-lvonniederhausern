@@ -1,8 +1,46 @@
 <script setup>
-import { ref, computed } from 'vue';
-import HelloWorld from './components/HelloWorld.vue'
+import { ref, reactive, computed } from 'vue';
+//import HelloWorld from './components/HelloWorld.vue'
+import Step1 from './components/Step1.vue'
+import Step2 from './components/Step2.vue'
+import Step3 from './components/Step3.vue'
+//import ReviewStep from './components/ReviewStep.vue'
+const step = ref(1)
+const steps = [Step1, Step2, Step3]
+
+// Shared state across all steps
+const formData = reactive({
+  name: '',
+  email: '',
+  skills: '',
+  interests: '',
+  day: '',
+  startTime: '',
+  endTime: ''
+})
+
+const currentStepComponent = computed(() => steps[step.value - 1])
+
+function handleNext() {
+  if (step.value < steps.length) {
+    step.value++
+  } else {
+     // Final step reached: submit or process saved data
+    console.log('Saved form data:', { ...formData })
+  }
+}
 </script>
 
 <template>
-  <HelloWorld />
-</template>
+  <h1>Assignment 6</h1>
+  <h2>Campus club application — personal info → skills/interests → availability → review and confirm</h2>
+  <!-- <Step1 />
+  <Step2 />
+  <Step3 /> -->
+  <div>
+    <component :is="currentStepComponent" />
+    <button type="button" @click="handleNext"> {{ step < steps.length ? 'Next' : 'Finish' }}
+    </button>
+  </div>
+  <!-- <ReviewStep /> -->
+  </template>
