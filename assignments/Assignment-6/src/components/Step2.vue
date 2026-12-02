@@ -8,6 +8,9 @@ Shows inline validation errors for required fields -->
 <!-- Step 2 (selection step): At least one item must be selected (radio, checkbox group, or dropdown) -->
 <script setup>
 import { ref } from 'vue'; 
+const formData = defineModel();
+const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
+const emit = defineEmits(['update:modelValue', 'next'])
 const skills = ref('');
 const interests = ref('');
 
@@ -18,11 +21,11 @@ const interests = ref('');
   <form @submit.prevent="$emit('next', { skills, interests })">
     <div>
       <label for="skills">Skills:</label>
-      <input id="skills" v-model="skills" required />
+      <input id="skills" v-model="formData.skills" required />
     </div>
     <div>
       <label for="interests">Interests:</label>
-      <input id="interests" v-model="interests" required />
+      <input id="interests" v-model="formData.interests" required />
     </div>
     <button type="submit">Next</button>
   </form>

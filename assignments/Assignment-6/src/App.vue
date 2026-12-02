@@ -11,29 +11,32 @@ const step = ref(1)
 const steps = [Step1, Step2, Step3, ReviewStep]
 
 // Shared state across all steps
-const formData = reactive({
+const formData = ref({
   // Step 1 fields
-  name: '',
-  email: '',
+  name: "",
+  email: "",
   // Step 2 fields
-  skills: '',
-  interests: '',
+  skills: "",
+  interests: "",
   // Step 3 fields
-  day: '',
-  startTime: '',
-  endTime: ''
+  day: "",
+  startTime: "",
+  endTime: ""
 })
 
 const currentStepComponent = computed(() => steps[step.value - 1])
 
-function handleNext() {
-  if (step.value < steps.length) {
-    step.value++
-  } else {
-     // Final step reached: submit or process saved data
-    console.log('Saved form data:', { ...formData })
-  }
+function forward(data) {
+  formData.value = { ...formData.value, ...data };
+  step.value++;
+  // if (step.value < steps.length) {
+  //   step.value++
+  // } else {
+  //    // Final step reached: submit or process saved data
+  //   console.log('Saved form data:', { ...formData })
+  // }
 }
+
 </script>
 
 <template>
@@ -43,10 +46,12 @@ function handleNext() {
   <Step2 />
   <Step3 /> -->
   <div>
-     <component :is="currentStepComponent" v-model="formData" />
-    <StepIndicator :current-step="step" :total-steps="steps.length" />
+    <!--THIS IS THE CURENT STEP-->
+     <component :is="currentStepComponent" v-model="formData" :initial="formData" />
+    
+     <StepIndicator :current-step="step" :total-steps="steps.length" />
   <button v-if="step > 1" @click="step--">Back</button>
-  <button @click="handleNext">
+  <button @click="forward">
     {{ step < steps.length ? 'Next' : 'Submit' }}
   </button>
   </div>

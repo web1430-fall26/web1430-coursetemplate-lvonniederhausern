@@ -39,8 +39,10 @@ function handleClick(event) {
 
 <script setup>
 // Connects directly to v-model="formData" in the parent
-const formData = defineModel()
 import { ref } from 'vue';
+const formData = defineModel();
+const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
+const emit = defineEmits(['update:modelValue', 'next'])
 const name = ref('');
 const email = ref('');
 </script>
@@ -56,5 +58,6 @@ const email = ref('');
       <label for="email">Email:</label>
       <input id="email" v-model="formData.email" type="email" required />
     </div>
+     <button id="next" type="submit">Next</button>
   </form>
 </template>
