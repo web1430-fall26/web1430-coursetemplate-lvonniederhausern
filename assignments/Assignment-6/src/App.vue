@@ -4,6 +4,7 @@ import { ref, reactive, computed } from 'vue';
 import Step1 from './components/Step1.vue'
 import Step2 from './components/Step2.vue'
 import Step3 from './components/Step3.vue'
+import StepIndicator from './components/StepIndicator.vue'
 //import ReviewStep from './components/ReviewStep.vue'
 const step = ref(1)
 const steps = [Step1, Step2, Step3]
@@ -42,7 +43,7 @@ function handleNext() {
   <Step3 /> -->
   <div>
      <component :is="currentStepComponent" v-model="formData" />
-
+    <StepIndicator :current-step="step" :total-steps="steps.length" />
   <button v-if="step > 1" @click="step--">Back</button>
   <button @click="handleNext">
     {{ step < steps.length ? 'Next' : 'Submit' }}
