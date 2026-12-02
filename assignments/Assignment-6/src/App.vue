@@ -10,10 +10,13 @@ const steps = [Step1, Step2, Step3]
 
 // Shared state across all steps
 const formData = reactive({
+  // Step 1 fields
   name: '',
   email: '',
+  // Step 2 fields
   skills: '',
   interests: '',
+  // Step 3 fields
   day: '',
   startTime: '',
   endTime: ''
@@ -38,9 +41,13 @@ function handleNext() {
   <Step2 />
   <Step3 /> -->
   <div>
-    <component :is="currentStepComponent" />
-    <button type="button" @click="handleNext"> {{ step < steps.length ? 'Next' : 'Finish' }}
-    </button>
+     <component :is="currentStepComponent" v-model="formData" />
+
+  <button v-if="step > 1" @click="step--">Back</button>
+  <button @click="handleNext">
+    {{ step < steps.length ? 'Next' : 'Submit' }}
+  </button>
   </div>
   <!-- <ReviewStep /> -->
   </template>
+
