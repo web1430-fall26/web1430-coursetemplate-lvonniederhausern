@@ -43,24 +43,11 @@ const formData = defineModel()
 import { ref } from 'vue';
 const name = ref('');
 const email = ref('');
-function handleNext(formData) {
-  console.log(formData.name);  // Accesses the emitted name
-  console.log(formData.email); // Accesses the emitted email
-}
 </script>
 
-<!-- <template>
-  <div>
-    <label>Name:</label>
-    <input v-model="formData.name" type="text" />
-
-    <label>Email:</label>
-    <input v-model="formData.email" type="email" />
-  </div>
-</template> -->
 <template>
   <h3>Step 1: Personal Information</h3>
-  <form @submit.prevent="HandleNext(formData)">
+  <form @submit.prevent="$emit('next', { name, email })">
     <div>
       <label for="name">Name:</label>
       <input id="name" v-model="formData.name" type="text" required />
