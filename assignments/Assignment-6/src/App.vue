@@ -28,13 +28,13 @@ const currentStepComponent = computed(() => steps[step.value - 1])
 
 function forward(data) {
   formData.value = { ...formData.value, ...data };
-  step.value++;
-  // if (step.value < steps.length) {
-  //   step.value++
-  // } else {
-  //    // Final step reached: submit or process saved data
-  //   console.log('Saved form data:', { ...formData })
-  // }
+  // step.value++;
+  if (step.value < steps.length) {
+    step.value++
+  } else {
+     // Final step reached: submit or process saved data
+    console.log('Saved form data:', { ...formData })
+  }
 }
 
 </script>
