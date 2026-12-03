@@ -10,7 +10,7 @@ Shows inline validation errors for required fields -->
 import { ref } from 'vue'; 
 const formData = defineModel();
 const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
-const emit = defineEmits(['update:modelValue', 'next'])
+const emit = defineEmits(['update:modelValue', 'next']);
 const skills = ref('');
 const interests = ref('');
 
@@ -27,6 +27,6 @@ const interests = ref('');
       <label for="interests">Interests:</label>
       <input id="interests" v-model="formData.interests" required />
     </div>
-    <button type="submit">Next</button>
+    <button type="submit">Save</button>
   </form>
 </template>

@@ -37,6 +37,22 @@ function forward(data) {
   }
 }
 
+function reset() {
+  formData.value = {
+    // Step 1 fields
+    name: "",
+    email: "",
+    // Step 2 fields
+    skills: "",
+    interests: "",
+    // Step 3 fields
+    day: "",
+    startTime: "",
+    endTime: ""
+  };
+  step.value = 1;
+}
+
 </script>
 
 <template>

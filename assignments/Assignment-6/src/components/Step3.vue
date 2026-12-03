@@ -10,7 +10,7 @@ Shows inline validation errors for required fields -->
 import { ref } from 'vue'; 
 const formData = defineModel()
 const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
-const emit = defineEmits(['update:modelValue', 'next'])
+const emit = defineEmits(['update:modelValue', 'next']);
 const day = ref('');
 const startTime = ref('');    
 const endTime = ref('');
@@ -52,7 +52,7 @@ const endTime = ref('');
 
   <br>
 
-    <button type="submit">Next</button>
+    <button type="submit">Save</button>
   </form>
   <form action="/submit-schedule" method="POST">
   

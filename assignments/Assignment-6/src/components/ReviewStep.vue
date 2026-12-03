@@ -9,10 +9,20 @@ const formData = defineModel();
 import SuccessView from './SuccessView.vue'
 const isSubmitted = ref(false)
 const emit = defineEmits(['submit']);
+const button = document.getElementById('final-submit');
+
+// function handleSubmit() {
+//   isSubmitted.value = true
+// }
+
 
 function handleSubmit() {
-  isSubmitted.value = true
+  isSubmitted.value = true;
+  emit('submit', { ...formData });
+  //console.log('Final form data submitted:', { ...formData });
 }
+
+
 </script>
 
 <template>
@@ -34,6 +44,11 @@ function handleSubmit() {
     <dd>{{ formData.day }} from {{ formData.startTime }} to {{ formData.endTime }}</dd>
   </dl>
 
-  <button type="submit">Submit</button>
+  <button @click="handleSubmit" id="final-submit" type="submit">Submit</button>
+
+  <div v-if="isSubmitted">
+    <SuccessView />
+  </div>
+
 </template>
   
