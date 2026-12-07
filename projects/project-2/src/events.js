@@ -1,11 +1,12 @@
 // events.js - event listener setup
 import { fetchData } from './api.js';
 import { normalizeData } from './normalize.js';
-import { showLoading, showError, showEmpty, renderResults } from './render.js';
+import { showLoading, showError, showEmpty, renderResults, renderBooks } from './render.js';
 
 const bar          = document.getElementById('search-bar');
 const input         = document.getElementById('search-input');
 const detailsButtons = document.getElementById('results-place');
+const favButtons = document.getElementById('results-place');
 
 // details button click handler
 detailsButtons.addEventListener('click', (event) => {
@@ -16,14 +17,23 @@ detailsButtons.addEventListener('click', (event) => {
     const allOtherCards = allCards.filter(card => card !== bookCard);
     allOtherCards.forEach(card => card.classList.remove('selected'));
     bookCard.classList.add('selected');
-   document.getElementById('detail-view').innerHTML = `
-      <h3>${bookCard.querySelector('h2').textContent}</h3>
-      <p class="book-author">Author: written ${bookCard.querySelector('.book-author').textContent}</p>
-      <p class="book-year">Year: ${bookCard.querySelector('.book-year').textContent}</p>
-      <p class="book-editions">Number of Editions: ${bookCard.querySelector('.book-editions').textContent}</p>
-      <p class="book-language">Language: ${bookCard.querySelector('.book-language').textContent}</p>
-      <p class="book-ebook-access">eBook Access: ${bookCard.querySelector('.book-ebook-access').textContent}</p>
-    `;
+    const detailView = document.getElementById('detail-view');
+
+    const createEl = (tag, text, className) => {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      el.textContent = text;
+      return el;
+    };
+
+    detailView.replaceChildren(
+      createEl('h3', bookCard.querySelector('h2').textContent),
+      createEl('p', `Author: written ${bookCard.querySelector('.book-author').textContent}`, 'book-author'),
+      createEl('p', `Year: ${bookCard.querySelector('.book-year').textContent}`, 'book-year'),
+      createEl('p', `Number of Editions: ${bookCard.querySelector('.book-editions').textContent}`, 'book-editions'),
+      createEl('p', `Language: ${bookCard.querySelector('.book-language').textContent}`, 'book-language'),
+      createEl('p', `eBook Access: ${bookCard.querySelector('.book-ebook-access').textContent}`, 'book-ebook-access')
+    );
   }
     const detailView = document.getElementById('detail-view');
     detailsButtons.addEventListener('click', () => {
@@ -76,3 +86,42 @@ export async function initSearch (){
     
   }
 }
+
+
+// main.js
+import { addFavorite, removeFavorite } from './state.js';
+//import { renderBooks } from './render.js';
+
+const bookList = document.getElementById('book-list');
+//const favButtons = document.getElementById('your-container-id'); // Make sure this matches your HTML
+
+// // Display saved books on page load
+// renderBooks();
+
+// Add new books
+favButtons.addEventListener('click', (event) => {
+  if (event.target.classList.contains('fav-button')) {
+    const bookCard = event.target.closest('.item-card');
+    const allCards = Array.from(document.querySelectorAll('.item-card'));
+    
+    allCards.forEach(card => card.classList.remove('selected'));
+    bookCard.classList.add('selected');
+
+    const title = bookCard.querySelector('h2').textContent;
+    const author = bookCard.querySelector('.book-author').textContent;
+
+    addFavorite({ title, author });
+    renderBooks();
+  }
+});
+
+// Delete books
+bookList.addEventListener('click', (event) => {
+  if (event.target.classList.contains('delete-btn')) {
+    const indexToRemove = Number(event.target.dataset.index);
+
+    removeFavorite(indexToRemove);
+    renderBooks();
+  }
+});
+

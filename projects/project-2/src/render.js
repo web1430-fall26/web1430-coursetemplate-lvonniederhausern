@@ -1,5 +1,7 @@
 // render.js -  DOM rendering functions
 const resultsPlace = document.getElementById('results-place');
+// const bookList = document.getElementById('book-list');
+// let favorites = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
 
 // showLoading()— clears the results region, shows loading message
 export function showLoading() {
@@ -35,29 +37,80 @@ export function showEmpty() {
 }
 
 // renderResults(items)    — renders an array of normalized objects to the DOM
-export function renderResults(items) { //TODO change the list sections to match incoming data
-  // resultsPlace.replaceChildren();
-  // const list = document.createElement('ul');
-  // items.forEach(item => {
-  //   const listItem = document.createElement('li');
-  //   listItem.textContent = `${item.title} by ${item.author} (${item.year})`;
-  //   list.appendChild(listItem);
-  // });
-  //   resultsPlace.appendChild(list);
-
+export function renderResults(items) { 
   resultsPlace.replaceChildren();
-  items.forEach(item => {
+ items.forEach(item => {
     const itemCard = document.createElement('article');
     itemCard.className = 'item-card';
-    itemCard.innerHTML = `
-      <h2>${item.title}</h2>
-      <p class="book-author">by ${item.author}</p>
-      <p class="book-year">${item.year}</p>
-      <button class="details-button">Details</button>
-      <p class="book-editions" hidden>${item.editions}</p>
-      <p class="book-language" hidden>${item.language}</p>
-      <p class="book-ebook-access" hidden>${item.ebookAccess}</p>
-    `; // i know this isnt ideal code but i dont haver time to fix it.
+
+    const title = document.createElement('h2');
+    title.textContent = item.title;
+
+    const author = document.createElement('p');
+    author.className = 'book-author';
+    author.textContent = `by ${item.author}`;
+
+    const year = document.createElement('p');
+    year.className = 'book-year';
+    year.textContent = item.year;
+
+    const detailsBtn = document.createElement('button');
+    detailsBtn.className = 'details-button';
+    detailsBtn.textContent = 'Details';
+
+    const favBtn = document.createElement('button');
+    favBtn.className = 'fav-button';
+    favBtn.textContent = 'Favorite';
+
+    const editions = document.createElement('p');
+    editions.className = 'book-editions';
+    editions.hidden = true;
+    editions.textContent = item.editions;
+
+    const language = document.createElement('p');
+    language.className = 'book-language';
+    language.hidden = true;
+    language.textContent = item.language;
+
+    const ebookAccess = document.createElement('p');
+    ebookAccess.className = 'book-ebook-access';
+    ebookAccess.hidden = true;
+    ebookAccess.textContent = item.ebookAccess;
+
+    itemCard.append(
+        title,
+        author,
+        year,
+        detailsBtn,
+        favBtn,
+        editions,
+        language,
+        ebookAccess
+    );
+
     resultsPlace.appendChild(itemCard);
+});
+}
+
+import { getFavorites } from './state.js';
+const bookList = document.getElementById('book-list');
+
+export function renderBooks() {
+  const favorites = getFavorites();
+  
+  // Clear the current HTML list so we don't duplicate items
+  bookList.replaceChildren();
+
+  favorites.forEach((book, index) => {
+    const li = document.createElement('li');
+    li.textContent = `${book.title} ${book.author} `;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.classList.add('delete-btn');
+    deleteBtn.dataset.index = index;
+
+    li.appendChild(deleteBtn);
+    bookList.appendChild(li);
   });
 }
