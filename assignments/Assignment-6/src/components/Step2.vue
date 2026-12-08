@@ -9,10 +9,17 @@ Shows inline validation errors for required fields -->
 <script setup>
 import { ref } from 'vue'; 
 const formData = defineModel();
-const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
-const emit = defineEmits(['update:modelValue', 'next']);
-const skills = ref('');
-const interests = ref('');
+const props = defineProps({ initial: { type: Object, required: true } });
+const emit = defineEmits(["next", "back"]);
+const skills = ref(props.initial.skills);
+const interests = ref(props.initial.interests);
+
+async function next() {
+  emit("next", {
+    skills: skills.value.trim(),
+    interests: interests.value.trim()
+  });
+}
 
 </script>
 
@@ -21,12 +28,12 @@ const interests = ref('');
   <form @submit.prevent="$emit('next', { skills, interests })">
     <div>
       <label for="skills">Skills:</label>
-      <input id="skills" v-model="formData.skills" required />
+      <input id="skills" v-model="skills" required />
     </div>
     <div>
       <label for="interests">Interests:</label>
-      <input id="interests" v-model="formData.interests" required />
+      <input id="interests" v-model="interests" required />
     </div>
-    <button type="submit">Save</button>
+    <button id="next" >Next</button>
   </form>
 </template>

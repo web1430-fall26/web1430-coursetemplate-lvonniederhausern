@@ -41,7 +41,7 @@ function handleClick(event) {
 // Connects directly to v-model="formData" in the parent
 import { ref } from 'vue';
 const formData = defineModel();
-const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
+const props = defineProps({ initial: { type: Object, required: true } });
 const emit = defineEmits(["next", "back"]);
 const name = ref(props.initial.name);
 const email = ref(props.initial.email);
@@ -59,11 +59,11 @@ async function next() {
   <form @submit.prevent="$emit('next', { name, email })">
     <div>
       <label for="name">Name:</label>
-      <input id="name" v-model="formData.name" type="text" required />
+      <input id="name" v-model="name" type="text" required />
     </div>
     <div>
       <label for="email">Email:</label>
-      <input id="email" v-model="formData.email" type="email" required />
+      <input id="email" v-model="email" type="email" required />
     </div>
      <button id="next">Next</button>
   </form>

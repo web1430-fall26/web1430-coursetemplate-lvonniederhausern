@@ -9,11 +9,19 @@ Shows inline validation errors for required fields -->
  <script setup>
 import { ref } from 'vue'; 
 const formData = defineModel()
-const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
-const emit = defineEmits(['update:modelValue', 'next']);
-const day = ref('');
-const startTime = ref('');    
-const endTime = ref('');
+const props = defineProps({ initial: { type: Object, required: true } });
+const emit = defineEmits(["next", "back"]);
+const day = ref(props.initial.day);
+const startTime = ref(props.initial.startTime);
+const endTime = ref(props.initial.endTime);
+
+async function next() {
+  emit("next", { 
+    day: day.value, 
+    startTime: startTime.value, 
+    endTime: endTime.value 
+  });
+}
 
 </script>
 
@@ -27,7 +35,7 @@ const endTime = ref('');
     <!-- Day of the Week Selection -->
   <div>
     <label for="day">Day of the Week:</label>
-    <select id="day" name="day" v-model="formData.day" required>
+    <select id="day" name="day" v-model="day" required>
       <option value="" disabled selected>Select a day</option>
       <option value="monday">Monday</option>
       <option value="tuesday">Tuesday</option>
@@ -42,17 +50,17 @@ const endTime = ref('');
   <!-- start-time Selection -->
   <div>
     <label for="start-time">Select a start time: </label>
-    <input type="time" id="start-time" name="start-time" v-model="formData.startTime" required>
+    <input type="time" id="start-time" name="start-time" v-model="startTime" required>
   </div>
   <!-- start-time Selection -->
   <div>
     <label for="end-time">Select a end time: </label>
-    <input type="time" id="end-time" name="end-time" v-model="formData.endTime" required>
+    <input type="time" id="end-time" name="end-time" v-model="endTime" required>
   </div>
 
   <br>
 
-    <button type="submit">Save</button>
+    <button >Next</button>
   </form>
   <form action="/submit-schedule" method="POST">
   

@@ -6,22 +6,8 @@ Has a "Submit" button that emits a 'submit' event to the parent -->
 <script setup>
 import { ref, defineProps, defineEmits } from 'vue';
 const formData = defineModel();
-import SuccessView from './SuccessView.vue'
-const isSubmitted = ref(false)
-const emit = defineEmits(['submit']);
-const button = document.getElementById('final-submit');
-
-// function handleSubmit() {
-//   isSubmitted.value = true
-// }
-
-
-function handleSubmit() {
-  isSubmitted.value = true;
-  emit('submit', { ...formData });
-  //console.log('Final form data submitted:', { ...formData });
-}
-
+defineProps({ data: { type: Object, required: true } });
+const emit = defineEmits(["submit","back"]);
 
 </script>
 
@@ -29,26 +15,23 @@ function handleSubmit() {
   <h3>Review and Confirm</h3>
   <dl>
     <dt>Name:</dt>
-    <dd>{{ formData.name }}</dd>
+    <dd>{{ data.name }}</dd>
 
     <dt>Email:</dt>
-    <dd>{{ formData.email }}</dd>
+    <dd>{{ data.email }}</dd>
 
     <dt>Skills:</dt>
-    <dd>{{ formData.skills }}</dd>
+    <dd>{{ data.skills }}</dd>
 
     <dt>Interests:</dt>
-    <dd>{{ formData.interests }}</dd>
+    <dd>{{ data.interests }}</dd>
 
     <dt>Availability:</dt>
-    <dd>{{ formData.day }} from {{ formData.startTime }} to {{ formData.endTime }}</dd>
+    <dd>{{ data.day }} from {{ data.startTime }} to {{ data.endTime }}</dd>
   </dl>
-
-  <button @click="handleSubmit" id="final-submit" type="submit">Submit</button>
-
-  <div v-if="isSubmitted">
-    <SuccessView />
-  </div>
+   <button @click="emit('back')">Back</button>
+  <button @click="emit('submit')">Submit</button>
+  
 
 </template>
   

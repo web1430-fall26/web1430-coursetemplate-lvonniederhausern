@@ -73,11 +73,14 @@ function reset() {
             : ""
         }}
       </p> -->
+
+      <StepIndicator :current-step="step" :total-steps="5" />
+
     <Step1 v-if="step === 1" :initial="formData" @next="forward" />
     <Step2 v-if="step === 2" :initial="formData" @next="forward" @back="back" />
     <Step3 v-if="step === 3" :initial="formData" @next="forward" @back="back" />
-    <ReviewStep v-if="step === 4" :initial="formData" @back="back" @submit="submit" />
-    <SuccessView v-else :initial="formData" @reset="reset" />
+    <ReviewStep v-if="step === 4" :data="formData" @submit="submit" @back="back" />
+    <SuccessView v-if="step === 5" :data="formData" @reset="reset" />
   </div>
 </main>
   </template>
