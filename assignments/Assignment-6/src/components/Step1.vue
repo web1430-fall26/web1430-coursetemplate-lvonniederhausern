@@ -42,9 +42,16 @@ function handleClick(event) {
 import { ref } from 'vue';
 const formData = defineModel();
 const props = defineProps({ initial: { type: Object, required: true, default: () => ({}) } });
-const emit = defineEmits(['update:modelValue', 'next']);
-const name = ref('');
-const email = ref('');
+const emit = defineEmits(["next", "back"]);
+const name = ref(props.initial.name);
+const email = ref(props.initial.email);
+
+async function next() {
+  emit("next", {
+    name: name.value.trim(),
+    email: email.value.trim()
+    });
+}
 </script>
 
 <template>
@@ -58,6 +65,6 @@ const email = ref('');
       <label for="email">Email:</label>
       <input id="email" v-model="formData.email" type="email" required />
     </div>
-     <button id="next" type="submit">Save</button>
+     <button id="next">Next</button>
   </form>
 </template>
