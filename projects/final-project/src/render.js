@@ -1,10 +1,12 @@
 // render.js -  DOM rendering functions
 const resultsPlace = document.getElementById('results-place');
+const authorResults = document.getElementById('author-results');
 // const bookList = document.getElementById('book-list');
 // let favorites = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
 
 // showLoading()— clears the results region, shows loading message
-export function showLoading() {
+export function showLoading(place) {
+  if (place === 'results-place') {
     resultsPlace.replaceChildren();
     const loadingMessage = document.createElement('p');
     loadingMessage.className = 'status-loading';
@@ -12,28 +14,57 @@ export function showLoading() {
     loadingMessage.classList.add('aria-describedby');
     loadingMessage.setAttribute('aria-describedby', 'status: searching for data');
     resultsPlace.appendChild(loadingMessage);
+  } else if (place === 'author-results') {
+    authorResults.replaceChildren();
+    const loadingMessage = document.createElement('p');
+    loadingMessage.className = 'status-loading';
+    loadingMessage.textContent = 'Loading…';
+    loadingMessage.classList.add('aria-describedby');
+    loadingMessage.setAttribute('aria-describedby', 'status: searching for data');
+    authorResults.appendChild(loadingMessage);
+  }
 }
 
 // showError(message)— clears the results region, shows error
-export function showError(message) {
-  resultsPlace.replaceChildren();
-  const errorMessage = document.createElement('p');
-  errorMessage.className = 'status-error';
-  errorMessage.textContent = message;
-  errorMessage.classList.add('aria-describedby');
-  errorMessage.setAttribute('aria-describedby', message);
-  resultsPlace.appendChild(errorMessage);
+export function showError(message, place) {
+  if (place === 'results-place') {
+    resultsPlace.replaceChildren();
+    const errorMessage = document.createElement('p');
+    errorMessage.className = 'status-error';
+    errorMessage.textContent = message;
+    errorMessage.classList.add('aria-describedby');
+    errorMessage.setAttribute('aria-describedby', message);
+    resultsPlace.appendChild(errorMessage);
+  } else if (place === 'author-results') {
+    authorResults.replaceChildren();
+    const errorMessage = document.createElement('p');
+    errorMessage.className = 'status-error';
+    errorMessage.textContent = message;
+    errorMessage.classList.add('aria-describedby');
+    errorMessage.setAttribute('aria-describedby', message);
+    authorResults.appendChild(errorMessage);
+  }
 }
 
 // showEmpty()— clears the results region, shows "no results" message
-export function showEmpty() {
-  resultsPlace.replaceChildren();
-  const emptyMessage = document.createElement('p');
-  emptyMessage.className = 'status-empty';
-  emptyMessage.textContent = 'No results found.';
-  emptyMessage.classList.add('aria-describedby');
-  emptyMessage.setAttribute('aria-describedby', 'status: no results found');
-  resultsPlace.appendChild(emptyMessage);
+export function showEmpty(place) {
+  if (place === 'results-place') {
+    resultsPlace.replaceChildren();
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'status-empty';
+    emptyMessage.textContent = 'No results found.';
+    emptyMessage.classList.add('aria-describedby');
+    emptyMessage.setAttribute('aria-describedby', 'status: no results found');
+    resultsPlace.appendChild(emptyMessage);
+  } else if (place === 'author-results') {
+    authorResults.replaceChildren();
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'status-empty';
+    emptyMessage.textContent = 'No results found.';
+    emptyMessage.classList.add('aria-describedby');
+    emptyMessage.setAttribute('aria-describedby', 'status: no results found');
+    authorResults.appendChild(emptyMessage);
+  }
 }
 
 // renderResults(items)    — renders an array of normalized objects to the DOM
@@ -91,6 +122,24 @@ export function renderResults(items) {
     resultsPlace.appendChild(itemCard);
 });
 }
+
+export function renderAuthorResults(items) { 
+  authorResults.replaceChildren();
+ items.forEach(item => {
+    const authorlist = document.createElement('li');
+    authorlist.className = 'author-list';
+
+    const work = document.createElement('li');
+    work.textContent = item.title + ' by ' + item.author + ' (' + item.year + ')';
+
+    authorlist.append(
+        work,
+    );
+
+    authorResults.appendChild(authorlist);
+});
+}
+
 
 import { getFavorites } from './state.js';
 const bookList = document.getElementById('book-list');

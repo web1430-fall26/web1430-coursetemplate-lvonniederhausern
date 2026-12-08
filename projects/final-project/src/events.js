@@ -1,12 +1,16 @@
 // events.js - event listener setup
-import { fetchData } from './api.js';
-import { normalizeData } from './normalize.js';
-import { showLoading, showError, showEmpty, renderResults, renderBooks } from './render.js';
+import { fetchData, fetchAuthorData } from './api.js';
+import { normalizeData, normalizeAuthorData } from './normalize.js';
+import { showLoading, showError, showEmpty, renderResults, renderBooks, renderAuthorResults} from './render.js';
 
 const bar          = document.getElementById('search-bar');
 const input         = document.getElementById('search-input');
 const detailsButtons = document.getElementById('results-place');
 const favButtons = document.getElementById('results-place');
+const authorBar = document.getElementById('author-search');
+const authorInput = document.getElementById('search-input-author');
+
+let place = '';
 
 // details button click handler
 detailsButtons.addEventListener('click', (event) => {
@@ -47,22 +51,50 @@ detailsButtons.addEventListener('click', (event) => {
 bar.addEventListener('submit', async (event) => {
   event.preventDefault();
   const query = input.value.trim();
+  place = 'results-place'; // set the place variable to the results-place div
 
   if (!query) {
-    showError('Please enter a search term.');
+    showError('Please enter a search term.', place);
     return;
   }
 
-  showLoading();
+  showLoading(place);
 
   try {
     const data = await fetchData(query);
     const books = normalizeData(data.docs);
 
     if (books.length === 0) {
-      showEmpty();
+      showEmpty(place);
     } else {
       renderResults(books);
+    }
+  } catch (error) {
+    showError('Unable to load results. Please check your connection and try again.');
+    console.error(error);
+  }
+});
+
+authorBar.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const query = authorInput.value.trim();
+  place = 'author-results'; // set the place variable to the author-results div
+
+  if (!query) {
+    showError('Please enter a author name.', place);
+    return;
+  }
+
+  showLoading(place);
+
+  try {
+    const data = await fetchAuthorData(query);
+    const books = normalizeAuthorData(data.docs);
+
+    if (books.length === 0) {
+      showEmpty(place);
+    } else {
+      renderAuthorResults(books);
     }
   } catch (error) {
     showError('Unable to load results. Please check your connection and try again.');

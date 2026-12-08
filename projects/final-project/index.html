@@ -33,14 +33,15 @@
     <h2>Favorite Books: </h2>
     <ol id="book-list"></ol>
 
-    <form id="search-bar">
-      <label for="search-input">Search by title</label>
-      <input type="search" id="search-input" placeholder="e.g. something" autocomplete="off">
+    <h2>Author Search: </h2>
+    
+    <form id="author-search">
+      <label for="search-input-author">Search by author</label>
+      <input type="search" id="search-input-author" placeholder="e.g. Soandso" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-
-    <div id="results-place" class="card-grid" aria-live="polite" aria-label="Search results">
-      <!-- Status messages (loading, error, empty) and result cards are injected here -->
+    <div id="author-results" class="author-works" aria-live="polite" aria-label="Search results">
+    
     </div>
     </section>
   </main>
