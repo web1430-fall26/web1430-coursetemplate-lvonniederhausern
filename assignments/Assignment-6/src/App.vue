@@ -8,6 +8,7 @@ import StepIndicator from './components/StepIndicator.vue'
 import ReviewStep from './components/ReviewStep.vue'
 import SuccessView from './components/SuccessView.vue'
 const step = ref(1)
+const steps = [Step1, Step2, Step3, ReviewStep, SuccessView];
 // Shared state across all steps
 const formData = ref({
   // Step 1 fields
@@ -22,7 +23,7 @@ const formData = ref({
   endTime: ""
 })
 
-//const currentStepComponent = computed(() => steps[step.value - 1])
+const totalSteps = computed(() => steps.length)
 
 function forward(data) {
   formData.value = { ...formData.value, ...data };
@@ -61,9 +62,9 @@ function reset() {
     
     <div>
       <!--THIS IS THE CURENT STEP-->
-      <!-- <component :is="currentStepComponent" v-model="formData" :initial="formData" />
+       <!-- <component :is="currentStepComponent" v-model="formData" :initial="formData" /> -->
       
-      <StepIndicator  v-if="step <= 4"
+      <!--<StepIndicator  v-if="step <= 4"
         :current-step="step"
         :total-steps="4" />
         <p aria-live="polite">
@@ -74,7 +75,7 @@ function reset() {
         }}
       </p> -->
 
-      <StepIndicator :current-step="step" :total-steps="5" />
+      <StepIndicator :current-step="step" :total-steps="totalSteps" />
 
     <Step1 v-if="step === 1" :initial="formData" @next="forward" />
     <Step2 v-if="step === 2" :initial="formData" @next="forward" @back="back" />
