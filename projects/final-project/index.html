@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search books by title using the Open Library API.">
+  <title>Final Project – Campus or Community Tool</title>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <link rel="preload" href="/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/style.css"></noscript>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+    <main>
+    <h1>API Data Story:</h1>
+
+<section id="loading-site" class="status-loading" aria-describedby="loading site"><h2>Loading Site...</h2></section>
+    <section id="page-site" hidden>
+      <h2>Campus or Community Tool – Open Library Search API</h2>
+    <form id="search-bar">
+      <label for="search-input">Search by title</label>
+      <input type="search" id="search-input" placeholder="e.g. something" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="results-place" class="card-grid" aria-live="polite" aria-label="Search results">
+      <!-- Status messages (loading, error, empty) and result cards are injected here -->
+    </div>
+
+    <h2>Book Details: </h2>
+    <section id="detail-view"></section>
+
+    <h2>Favorite Books: </h2>
+    <ol id="book-list"></ol>
+
+    <form id="search-bar">
+      <label for="search-input">Search by title</label>
+      <input type="search" id="search-input" placeholder="e.g. something" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="results-place" class="card-grid" aria-live="polite" aria-label="Search results">
+      <!-- Status messages (loading, error, empty) and result cards are injected here -->
+    </div>
+    </section>
+  </main>
+
+       <footer>
+    <p>&copy; 2026 Lauren von Niederhausern. Data provided by Open Library</p>
+  </footer>
+  <script type="module" src="src/main.js"></script>
+ 
+</body>
+</html>

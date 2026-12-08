@@ -1,0 +1,116 @@
+// render.js -  DOM rendering functions
+const resultsPlace = document.getElementById('results-place');
+// const bookList = document.getElementById('book-list');
+// let favorites = JSON.parse(localStorage.getItem('favoriteBooks')) || [];
+
+// showLoading()— clears the results region, shows loading message
+export function showLoading() {
+    resultsPlace.replaceChildren();
+    const loadingMessage = document.createElement('p');
+    loadingMessage.className = 'status-loading';
+    loadingMessage.textContent = 'Loading…';
+    loadingMessage.classList.add('aria-describedby');
+    loadingMessage.setAttribute('aria-describedby', 'status: searching for data');
+    resultsPlace.appendChild(loadingMessage);
+}
+
+// showError(message)— clears the results region, shows error
+export function showError(message) {
+  resultsPlace.replaceChildren();
+  const errorMessage = document.createElement('p');
+  errorMessage.className = 'status-error';
+  errorMessage.textContent = message;
+  errorMessage.classList.add('aria-describedby');
+  errorMessage.setAttribute('aria-describedby', message);
+  resultsPlace.appendChild(errorMessage);
+}
+
+// showEmpty()— clears the results region, shows "no results" message
+export function showEmpty() {
+  resultsPlace.replaceChildren();
+  const emptyMessage = document.createElement('p');
+  emptyMessage.className = 'status-empty';
+  emptyMessage.textContent = 'No results found.';
+  emptyMessage.classList.add('aria-describedby');
+  emptyMessage.setAttribute('aria-describedby', 'status: no results found');
+  resultsPlace.appendChild(emptyMessage);
+}
+
+// renderResults(items)    — renders an array of normalized objects to the DOM
+export function renderResults(items) { 
+  resultsPlace.replaceChildren();
+ items.forEach(item => {
+    const itemCard = document.createElement('article');
+    itemCard.className = 'item-card';
+
+    const title = document.createElement('h2');
+    title.textContent = item.title;
+
+    const author = document.createElement('p');
+    author.className = 'book-author';
+    author.textContent = `by ${item.author}`;
+
+    const year = document.createElement('p');
+    year.className = 'book-year';
+    year.textContent = item.year;
+
+    const detailsBtn = document.createElement('button');
+    detailsBtn.className = 'details-button';
+    detailsBtn.textContent = 'Details';
+
+    const favBtn = document.createElement('button');
+    favBtn.className = 'fav-button';
+    favBtn.textContent = 'Favorite';
+
+    const editions = document.createElement('p');
+    editions.className = 'book-editions';
+    editions.hidden = true;
+    editions.textContent = item.editions;
+
+    const language = document.createElement('p');
+    language.className = 'book-language';
+    language.hidden = true;
+    language.textContent = item.language;
+
+    const ebookAccess = document.createElement('p');
+    ebookAccess.className = 'book-ebook-access';
+    ebookAccess.hidden = true;
+    ebookAccess.textContent = item.ebookAccess;
+
+    itemCard.append(
+        title,
+        author,
+        year,
+        detailsBtn,
+        favBtn,
+        editions,
+        language,
+        ebookAccess
+    );
+
+    resultsPlace.appendChild(itemCard);
+});
+}
+
+import { getFavorites } from './state.js';
+const bookList = document.getElementById('book-list');
+
+export function renderBooks() {
+  const favorites = getFavorites();
+  
+  // Clear the current HTML list so we don't duplicate items
+  bookList.replaceChildren();
+
+  favorites.forEach((book, index) => {
+    const li = document.createElement('li');
+    li.textContent = `${book.title} ${book.author} `;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.classList.add('delete-btn');
+    deleteBtn.dataset.index = index;
+
+    li.appendChild(deleteBtn);
+    bookList.appendChild(li);
+  });
+}
