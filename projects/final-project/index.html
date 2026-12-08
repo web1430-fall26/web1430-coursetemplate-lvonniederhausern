@@ -11,38 +11,55 @@
   <link rel="icon" href="data:," />
 </head>
 <body>
+  <header>
+    <a href="#main-content">Skip to main content</a>
+    <nav class="nav-bar" aria-label="Navigation">
+      <ul class ="nav-list">
+        <li><a href="#title">Title Search</a></li>
+        <li><a href="#details">Book Details</a></li>
+        <li><a href="#favorite">Favorite Books</a></li>
+        <li><a href="#author">Author Search</a></li>
+      </ul>
+    </nav>
+  </header>
     <main>
+      <br>
     <h1>API Data Story:</h1>
-
+    <h2 id="main-content">Campus or Community Tool – Open Library Search API</h2>
 <section id="loading-site" class="status-loading" aria-describedby="loading site"><h2>Loading Site...</h2></section>
     <section id="page-site" hidden>
-      <h2>Campus or Community Tool – Open Library Search API</h2>
+
+      <h2 id="details">Title:</h2>
     <form id="search-bar">
       <label for="search-input">Search by title</label>
       <input type="search" id="search-input" placeholder="e.g. something" autocomplete="off">
       <button type="submit">Search</button>
     </form>
+    <br>
 
     <div id="results-place" class="card-grid" aria-live="polite" aria-label="Search results">
       <!-- Status messages (loading, error, empty) and result cards are injected here -->
     </div>
 
-    <h2>Book Details: </h2>
+    <h2 id="details">Book Details: </h2>
     <section id="detail-view"></section>
 
     <h2>Favorite Books: </h2>
     <ol id="book-list"></ol>
 
-    <h2>Author Search: </h2>
-    
+    <h2 id="author">Author Search: </h2>
     <form id="author-search">
       <label for="search-input-author">Search by author</label>
       <input type="search" id="search-input-author" placeholder="e.g. Soandso" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-    <div id="author-results" class="author-works" aria-live="polite" aria-label="Search results">
-    
-    </div>
+    <div id="author-results" class="author-works" aria-live="polite" aria-label="Search results"></div>
+
+<!--selection button disabled if unavaliable
+recipt and checkout page
+css page and lighthouse
+make sure link works-->
+
     </section>
   </main>
 
