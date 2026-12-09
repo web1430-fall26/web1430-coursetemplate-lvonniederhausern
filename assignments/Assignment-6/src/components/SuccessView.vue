@@ -11,6 +11,6 @@ const formData = defineModel();
 </script>
 
 <template>
-  <h3>{{ data.name }}, thank you for your submission!</h3>
+  <h3 id="step-intro">{{ data.name }}, thank you for your submission!</h3>
   <button @click="emit('reset')">Reset</button>
 </template>
