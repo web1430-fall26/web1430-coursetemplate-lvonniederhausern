@@ -55,7 +55,7 @@ async function next() {
 </script>
 
 <template>
-  <h3>Step 1: Personal Information</h3>
+  <h3 id="step-intro">Step 1: Personal Information</h3>
   <form @submit.prevent="$emit('next', { name, email })">
     <div>
       <label for="name">Name:</label>

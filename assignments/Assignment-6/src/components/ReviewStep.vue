@@ -12,7 +12,7 @@ const emit = defineEmits(["submit","back"]);
 </script>
 
 <template>
-  <h3>Review and Confirm</h3>
+  <h3 id="step-intro">Review and Confirm</h3>
   <dl>
     <dt>Name:</dt>
     <dd>{{ data.name }}</dd>

@@ -26,7 +26,7 @@ async function next() {
 </script>
 
 <template>
-  <h3>Step 3: Availability</h3>
+  <h3 id="step-intro">Step 3: Availability</h3>
   <form @submit.prevent="$emit('next', { day, startTime, endTime })">
     <!-- <div>
       <label for="availability">Availability:</label>

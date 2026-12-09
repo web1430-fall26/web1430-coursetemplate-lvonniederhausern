@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed } from 'vue';
+import { ref, reactive, computed, nextTick } from 'vue';
 //import HelloWorld from './components/HelloWorld.vue'
 import Step1 from './components/Step1.vue'
 import Step2 from './components/Step2.vue'
@@ -25,15 +25,23 @@ const formData = ref({
 
 const totalSteps = computed(() => steps.length)
 
+async function focusManagement(){
+  await nextTick();
+  document.getElementById('step-intro')?.focus();
+}
+
 function forward(data) {
   formData.value = { ...formData.value, ...data };
     step.value += 1;
+    focusManagement();
 }
 function back() {
   step.value -= 1;
+  focusManagement();
 }
 function submit() {
   step.value = 5;
+  focusManagement();
 
 }
 
@@ -51,6 +59,7 @@ function reset() {
     endTime: ""
   };
   step.value = 1;
+  focusManagement();
 }
 
 </script>
@@ -75,7 +84,7 @@ function reset() {
         }}
       </p> -->
 
-      <StepIndicator :current-step="step" :total-steps="totalSteps" />
+    <StepIndicator :current-step="step" :total-steps="totalSteps" />
 
     <Step1 v-if="step === 1" :initial="formData" @next="forward" />
     <Step2 v-if="step === 2" :initial="formData" @next="forward" @back="back" />

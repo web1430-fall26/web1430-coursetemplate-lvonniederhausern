@@ -24,7 +24,7 @@ async function next() {
 </script>
 
 <template>
-  <h3>Step 2: Skills and Interests</h3>
+  <h3 id="step-intro">Step 2: Skills and Interests</h3>
   <form @submit.prevent="$emit('next', { skills, interests })">
     <div>
       <label for="skills">Skills:</label>
