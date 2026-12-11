@@ -12,6 +12,19 @@ const authorInput = document.getElementById('search-input-author');
 
 let place = '';
 
+//nav menu 
+const mobileMenu = document.getElementById('mobile-menu');
+const navLinks = document.getElementById('nav-links');
+
+mobileMenu.addEventListener('click', () => {
+    navLinks.style.display ='';
+    mobileMenu.setAttribute('aria-expanded', navLinks.classList.contains('active') ? 'false' : 'true');
+  navLinks.classList.toggle('active');
+    navLinks.addEventListener('click', () => {
+        navLinks.style.display = 'none';
+    });
+});
+
 // details button click handler
 detailsButtons.addEventListener('click', (event) => {
   if (event.target.classList.contains('details-button')) { //if details button is clicked add more info about the book
@@ -70,7 +83,7 @@ bar.addEventListener('submit', async (event) => {
       renderResults(books);
     }
   } catch (error) {
-    showError('Unable to load results. Please check your connection and try again.');
+    showError('Unable to load results. Please check your connection and try again.', place);
     console.error(error);
   }
 });
@@ -97,7 +110,7 @@ authorBar.addEventListener('submit', async (event) => {
       renderAuthorResults(books);
     }
   } catch (error) {
-    showError('Unable to load results. Please check your connection and try again.');
+    showError('Unable to load results. Please check your connection and try again.', place);
     console.error(error);
   }
 });
@@ -105,13 +118,21 @@ authorBar.addEventListener('submit', async (event) => {
 export async function initSearch (){
   document.getElementById('page-site').setAttribute("hidden", true);
   document.getElementById('loading-site').removeAttribute("hidden");
+  place = 'results-place';
   try{
     const initalLoadView = await fetchData("A");
     const firstBooks = normalizeData(initalLoadView.docs);
     renderResults(firstBooks);
   }catch (error){
-    showError('Unable to load site. Please check your connection and try again.');
+    //showError('Unable to load site. Please check your connection and try again.', place);
     console.error(error);
+    // If it's a 503, use your custom message. Otherwise, show a general friendly message.
+    const is503 = error instanceof Error && error.message.includes('503');
+    const userMessage = is503
+      ? error.message
+      : 'Unable to load site. Please check your connection and try again.';
+    showError(userMessage, place);
+    
   }finally{
     document.getElementById('loading-site').setAttribute("hidden", true);
     document.getElementById('page-site').removeAttribute("hidden");

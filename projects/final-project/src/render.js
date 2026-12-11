@@ -22,6 +22,15 @@ export function showLoading(place) {
     loadingMessage.classList.add('aria-describedby');
     loadingMessage.setAttribute('aria-describedby', 'status: searching for data');
     authorResults.appendChild(loadingMessage);
+  }else {
+    const placeToInject = document.getElementById(place);
+    placeToInject.replaceChildren();
+    const loadingMessage = document.createElement('p');
+    loadingMessage.className = 'status-loading';
+    loadingMessage.textContent = 'Loading…';
+    loadingMessage.classList.add('aria-describedby');
+    loadingMessage.setAttribute('aria-describedby', 'status: searching for data');
+    placeToInject.appendChild(loadingMessage);
   }
 }
 
@@ -43,6 +52,15 @@ export function showError(message, place) {
     errorMessage.classList.add('aria-describedby');
     errorMessage.setAttribute('aria-describedby', message);
     authorResults.appendChild(errorMessage);
+  }else {
+    const placeToInject = document.getElementById(place);
+    placeToInject.replaceChildren();
+    const errorMessage = document.createElement('p');
+    errorMessage.className = 'status-error';
+    errorMessage.textContent = message;
+    errorMessage.classList.add('aria-describedby');
+    errorMessage.setAttribute('aria-describedby', message);
+    placeToInject.appendChild(errorMessage);
   }
 }
 
@@ -64,6 +82,15 @@ export function showEmpty(place) {
     emptyMessage.classList.add('aria-describedby');
     emptyMessage.setAttribute('aria-describedby', 'status: no results found');
     authorResults.appendChild(emptyMessage);
+  } else {
+    const placeToInject = document.getElementById(place);
+    placeToInject.replaceChildren();
+    const emptyMessage = document.createElement('p');
+    emptyMessage.className = 'status-empty';
+    emptyMessage.textContent = 'No results found.';
+    emptyMessage.classList.add('aria-describedby');
+    emptyMessage.setAttribute('aria-describedby', 'status: no results found');
+    placeToInject.appendChild(emptyMessage);
   }
 }
 

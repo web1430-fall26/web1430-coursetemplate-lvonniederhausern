@@ -90,7 +90,7 @@
   background-color: var(--color-nav);
 }
 
-.navbar {
+/* .navbar {
   background-color: #222;
   padding: 0 14px;
 }
@@ -112,4 +112,47 @@
 
 .nav-list a:hover {
   border: 2px solid var(--color-h3);
+} */
+
+
+@media (max-width: 500px){
+ .nav-links {
+    display: none; /* Hide desktop links */
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    background-color: var(--color-card);
+    padding: 1rem 0;
+    text-align: center;
+  }
+
+  /* When JS toggles this class, the menu opens */
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+@media  (min-width: 500px){
+  .menu-toggle {
+    display: none; /* Hidden on desktop */
+    background: none;
+    border: none;
+    color: var(--color-bg);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  .navbar ul {
+    display: flex;         /* Makes the items horizontal */
+    gap: 20px;             /* Adds space between the list items */
+  }
+
+/* 2. Optional: Style the links for better look and click area */
+  .navbar a {
+    text-decoration: none; /* Removes underline */
+    color: var(--color-text);           /* Dark text */
+    padding: 8px 12px;
+  }
 }
