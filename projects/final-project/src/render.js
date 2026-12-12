@@ -94,6 +94,12 @@ export function showEmpty(place) {
   }
 }
 
+export function hideLoading(place) {
+  const container = document.getElementById(place);
+  container?.querySelector('.status-loading')?.remove();
+}
+
+
 // renderResults(items)    — renders an array of normalized objects to the DOM
 export function renderResults(items) { 
   resultsPlace.replaceChildren();
