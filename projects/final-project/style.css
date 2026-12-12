@@ -138,6 +138,11 @@ footer{
   font-weight: bold;
 }
 
+.fav-list{
+  background-color: var(--color-fav-bg);
+}
+
+
 /* Mobile View  */
 @media (max-width: 500px){
  .nav-links {
