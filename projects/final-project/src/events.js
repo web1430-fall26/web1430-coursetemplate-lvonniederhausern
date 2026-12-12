@@ -22,6 +22,8 @@ mobileMenu.addEventListener('click', () => {
   navLinks.classList.toggle('active');
     navLinks.addEventListener('click', () => {
         navLinks.style.display = 'none';
+        mobileMenu.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('active');
     });
 });
 

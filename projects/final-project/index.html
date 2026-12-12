@@ -23,51 +23,51 @@
       </ul>
     </nav>
   </header>
-    <main>
-      <br>
+
+  <main>
     <h1>API Data Story:</h1>
     <h2 id="main-content">Campus or Community Tool – Open Library Search API</h2>
-<section id="loading-site" class="status-loading" aria-describedby="loading site"><h2>Loading Site...</h2></section>
-    <section id="page-site" hidden>
+    <section id="loading-site" class="status-loading" aria-describedby="loading site"><h2>Loading Site...</h2></section>
+      <section id="page-site" hidden>
 
-      <section id="title">
-        <h2>Title Search: </h2>
-        <p>Search for books by title using the Open Library API. Enter a title in the search bar below and click "Search" to see results.</p>
-        <form id="search-bar">
-          <label for="search-input">Search by title</label>
-          <input type="search" id="search-input" placeholder="e.g. something" autocomplete="off">
-          <button type="submit">Search</button>
-        </form>
-      <br>
-        <div id="results-place" class="card-grid" aria-live="polite" aria-label="Search results">
-          <!-- Status messages (loading, error, empty) and result cards are injected here -->
-        </div>
-      </section>
+        <section id="title">
+          <h2>Title Search: </h2>
+          <p>Search for books by title using the Open Library API. Enter a title in the search bar below and click "Search" to see results.</p>
+          <form id="search-bar">
+            <label for="search-input">Search by title</label>
+            <input type="search" id="search-input" placeholder="e.g. something" autocomplete="off">
+            <button type="submit" class="submit">Search</button>
+          </form>
+        <br>
+          <div id="results-place" class="card-grid" aria-live="polite" aria-label="Search results">
+            <!-- Status messages (loading, error, empty) and result cards are injected here -->
+          </div>
+        </section>
 
-      <section id="details">
-        <h2>Book Details: </h2>
-        <section id="detail-view"></section>
-      </section>
+        <section id="details">
+          <h2>Book Details: </h2>
+          <section id="detail-view"></section>
+        </section>
 
-      <section id="favorite">
-        <h2>Favorite Books: </h2>
-        <ol id="book-list"></ol>
-      </section>
+        <section id="favorite">
+          <h2>Favorite Books: </h2>
+          <ol id="book-list"></ol>
+        </section>
 
-      <section id="author">
-        <h2>Author Search: </h2>
-        <p>Search for books by author using the Open Library API. </p>
-        <form id="author-search">
-          <label for="search-input-author">Search by author</label>
-          <input type="search" id="search-input-author" placeholder="e.g. Soandso" autocomplete="off">
-          <button type="submit">Search</button>
-        </form>
-        <div id="author-results" class="author-works" aria-live="polite" aria-label="Search results"></div>
-      </section>
-<!--selection button disabled if unavaliable
-recipt and checkout page
-css page and lighthouse
-make sure link works-->
+        <section id="author">
+          <h2>Author Search: </h2>
+          <p>Search for books by author using the Open Library API. </p>
+          <form id="author-search">
+            <label for="search-input-author">Search by author</label>
+            <input type="search" id="search-input-author" placeholder="e.g. Soandso" autocomplete="off">
+            <button type="submit" class="submit">Search</button>
+          </form>
+          <div id="author-results" class="author-works" aria-live="polite" aria-label="Search results"></div>
+        </section>
+        <!--selection button disabled if unavaliable
+        recipt and checkout page
+        css page and lighthouse
+        make sure link works-->
 
     </section>
   </main>
