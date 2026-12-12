@@ -81,6 +81,7 @@ footer{
 }
 .status-loading {
   color: var(--color-focus);
+  font-size: var(--font-size-md);
   font-weight: bold;
 }
 .status-error {
@@ -109,13 +110,18 @@ footer{
 .focus{
     outline: 3px dashed var(--color-focus);
 }
-
 #detail-view {
   background-color: var(--color-card-bg);
   padding: 5px;
 }
+
+#detail-view.highlight-focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
 .selected {
-  border: 3px solid var(--color-focus);
+  border: 5px solid var(--color-focus);
 }
 
 .fav-button {

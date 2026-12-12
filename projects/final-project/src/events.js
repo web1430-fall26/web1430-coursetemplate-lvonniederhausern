@@ -44,7 +44,6 @@ detailsButtons.addEventListener('click', (event) => {
       el.textContent = text;
       return el;
     };
-
     detailView.replaceChildren(
       createEl('h3', bookCard.querySelector('h2').textContent),
       createEl('p', `Author: written ${bookCard.querySelector('.book-author').textContent}`, 'book-author'),
@@ -56,10 +55,14 @@ detailsButtons.addEventListener('click', (event) => {
   }
     const detailView = document.getElementById('detail-view');
     detailsButtons.addEventListener('click', () => {
-    detailView.focus();
-    detailView.scrollIntoView({ behavior: 'smooth' });
-    
+      detailView.focus({ preventScroll: true });
+      detailView.scrollIntoView({ behavior: 'smooth' });
+      detailView.classList.add('highlight-focus');
+      detailView.addEventListener('blur', () => {
+        detailView.classList.remove('highlight-focus');
+      }, { once: true });
     });
+
 });
 
 // Search handler 
