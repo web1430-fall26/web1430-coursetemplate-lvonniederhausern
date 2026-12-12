@@ -8,4 +8,4 @@ API source and attribution notes: Open Library API built from public-domain libr
 
 accessibility / QA checks performed: The colors have been checked with webaim.org, and you can navigate between buttons with the Tab key. I have checked every function myself.
 
-Known limitations or next steps: Requests are capped at 1 request per second: I keep geting 503 errors which means Open library is unavalible but its an issue on their side; you can save the same book as a favorite multiple times and Sometimes you need to click the details button twice to navigate to the details section.
+Known limitations or next steps: Requests are capped at 1 request per second. I keep getting 503 errors, which means Open Library is unavailable, but it's an issue on their side. You can save the same book as a favorite multiple times, and sometimes you need to click the details button twice to navigate to the details section.
